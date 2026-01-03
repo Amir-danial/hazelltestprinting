@@ -1,0 +1,585 @@
+/* ===========================
+   1. GLOBAL VARIABLES & RESET
+============================ */
+:root {
+    --bg-black: #050505;
+    --primary-red: #ff3b30;
+    --text-white: #ffffff;
+    --card-bg: #ffffff;
+    --text-black: #333333;
+    --menu-overlay-bg: rgba(0, 0, 0, 0.95);
+    --whatsapp-green: #35d366;
+    --shopee-orange: #ee4d2d;
+    --tiktok-black: #000000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--card-bg);
+    color: var(--text-black);
+    max-width: 480px; 
+    margin: 0 auto;
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ===========================
+   2. NAVIGATION STYLES
+============================ */
+.site-header {
+    background-color: #000;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img { height: 40px; }
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: var(--primary-red);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.mobile-nav-overlay {
+    position: absolute; 
+    top: 0;
+    right: -100%;
+    width: 250px; 
+    height: 100vh;
+    background-color: #1a1a1a;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+    transition: right 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.mobile-nav-overlay.active { right: 0; }
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.menu-title { color: #fff; font-weight: bold; font-size: 18px; }
+.close-menu { background: none; border: none; color: #fff; font-size: 30px; cursor: pointer; }
+
+.nav-links { display: flex; flex-direction: column; gap: 20px; }
+.nav-item { color: #ccc; text-decoration: none; font-size: 18px; transition: color 0.2s; }
+.nav-item:hover { color: var(--primary-red); }
+
+/* Sidebar Socials */
+.menu-socials {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+
+.social-link {
+    color: #fff;
+    font-size: 22px;
+    transition: color 0.3s;
+}
+
+.social-link:hover { color: var(--primary-red); }
+
+/* Language Selector */
+.language-selector {
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lang-btn { background: none; border: none; color: #888; cursor: pointer; font-weight: bold; }
+.lang-btn.active { color: var(--primary-red); }
+
+/* ===========================
+   3. HERO CAROUSEL
+============================ */
+.hero-carousel {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    background-color: #f0f0f0;
+}
+
+.carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; 
+    -webkit-overflow-scrolling: touch;
+}
+
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-slide { min-width: 100%; scroll-snap-align: start; }
+.carousel-slide img { width: 100%; display: block; height: auto; min-height: 200px; object-fit: cover; }
+
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: -25px; 
+    position: relative;
+    padding-bottom: 10px;
+    z-index: 10;
+}
+
+.dot { width: 8px; height: 8px; background-color: rgba(255,255,255,0.5); border-radius: 50%; }
+.dot.active { background-color: var(--primary-red); }
+
+/* ===========================
+   4. PRODUCT PREVIEW SECTION
+============================ */
+.product-preview { padding: 30px 20px; text-align: center; }
+.section-title { font-size: 20px; margin-bottom: 20px; color: #000; }
+.text-red { color: var(--primary-red); }
+
+.product-card {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    background: #fff;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.card-viewer { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.nav-arrow { background: none; border: none; font-size: 24px; color: #ddd; cursor: pointer; }
+.nav-arrow:hover { color: #333; }
+.main-image img { width: 100%; max-width: 200px; }
+
+.color-picker { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; color: #666; }
+.colors { display: flex; gap: 8px; }
+.color-dot { width: 20px; height: 20px; border-radius: 50%; border: none; cursor: pointer; }
+.color-dot.red { background-color: #cc0000; }
+.color-dot.green { background-color: #1b4d3e; } 
+.color-dot.blue { background-color: #0033cc; }
+
+/* ===========================
+   5. CATEGORY MARQUEE SECTION (UPDATED)
+============================ */
+.category-section {
+    padding: 40px 0;
+    background-color: #fff;
+    text-align: center;
+    overflow: hidden; /* Hides the scrolling content */
+}
+
+.section-header {
+    margin-bottom: 30px;
+    padding: 0 20px;
+}
+
+.section-header h2 { font-size: 22px; font-weight: bold; margin-bottom: 10px; color: #000; }
+.section-header p { font-size: 12px; color: #666; line-height: 1.4; }
+
+/* Wrapper to hold the track */
+.marquee-wrapper {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 20px; 
+    position: relative;
+}
+
+/* Side fades for premium look */
+.marquee-wrapper::before,
+.marquee-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 50px;
+    height: 100%;
+    z-index: 2;
+}
+.marquee-wrapper::before { left: 0; background: linear-gradient(to right, white, transparent); }
+.marquee-wrapper::after { right: 0; background: linear-gradient(to left, white, transparent); }
+
+/* The moving track */
+.marquee-track {
+    display: flex;
+    gap: 15px;
+    width: max-content;
+}
+
+/* Individual Card Styling */
+.category-card {
+    width: 160px; /* Fixed width */
+    flex-shrink: 0;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.cat-image img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.cat-label { background-color: #000; color: #fff; padding: 10px; font-size: 12px; font-weight: bold; text-transform: uppercase; text-align: center; width: 100%; }
+
+/* --- ANIMATIONS --- */
+@keyframes scrollLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } 
+}
+
+.scroll-left { animation: scrollLeft 20s linear infinite; }
+
+@keyframes scrollRight {
+    0% { transform: translateX(-50%); } 
+    100% { transform: translateX(0); }
+}
+
+.scroll-right { animation: scrollRight 20s linear infinite; }
+
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ===========================
+   6. INFO SECTION
+============================ */
+.info-section { background-color: #f4f4f4; padding: 40px 0; text-align: center; }
+
+.info-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding: 10px 5px 20px 5px;
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+
+.info-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px 15px;
+    width: 140px; 
+    min-width: 140px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-card h4 { font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #000; }
+.info-number { font-size: 20px; font-weight: 900; color: var(--primary-red); margin: 5px 0; }
+.small-desc { font-size: 10px; color: #666; line-height: 1.2; }
+
+/* ===========================
+   7. COUNTER SECTION
+============================ */
+.counter-section {
+    background: radial-gradient(circle at center, #600000 0%, #000000 80%);
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+.counter-section h3 { font-size: 18px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+
+.counter-wrapper {
+    font-size: 48px;
+    font-weight: 900;
+    color: #ff3b30;
+    text-shadow: 2px 2px 0px #330000;
+    font-style: italic;
+    margin: 10px 0;
+    line-height: 1;
+    font-family: sans-serif;
+}
+
+/* ===========================
+   8. CLIENTS SECTION
+============================ */
+.clients-section {
+    background-color: #fff;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.clients-section h2 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+.client-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; 
+    align-items: center; 
+    justify-items: center; 
+}
+
+.client-logo img {
+    width: 100%;
+    max-width: 80px; 
+    height: auto;
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+
+.wide-span { grid-column: 1 / -1; margin-top: 10px; }
+.wide-span img { max-width: 100px; }
+
+/* ===========================
+   9. FAQ SECTION
+============================ */
+.faq-section {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.faq-section h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.faq-section .section-subtitle {
+    font-size: 14px;
+    color: #cccccc;
+    margin-bottom: 40px;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px; 
+    margin: 0 auto;
+}
+
+.faq-card {
+    background-color: #ffffff;
+    color: #000000;
+    border-radius: 15px; 
+    padding: 25px;
+    text-align: left; 
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.05);
+}
+
+.faq-card h4 { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #000; }
+.faq-card p { font-size: 13px; line-height: 1.5; color: #444; }
+
+/* ===========================
+   10. LOCATION SECTION
+============================ */
+.location-section {
+    background-color: #fff;
+    padding: 50px 20px;
+    text-align: left;
+}
+
+.red-subtitle {
+    color: var(--primary-red);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.location-section h2 { font-size: 24px; font-weight: bold; margin-bottom: 15px; color: #000; }
+.location-section p { font-size: 14px; color: #666; margin-bottom: 25px; line-height: 1.5; }
+
+.map-container iframe {
+    width: 100%;
+    height: 300px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ===========================
+   11. FEATURES SECTION
+============================ */
+.features-section {
+    background-color: #f9f9f9; 
+    padding: 50px 20px;
+}
+
+.feature-card {
+    background-color: #fff;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+    transition: transform 0.3s ease;
+}
+
+.feature-card:last-child { margin-bottom: 0; }
+.feature-card:hover { transform: translateY(-3px); }
+
+.feature-card h3 { font-size: 18px; font-weight: bold; color: #000; margin-bottom: 15px; }
+.feature-card p { font-size: 13px; color: #444; line-height: 1.6; }
+
+/* ===========================
+   12. CTA SECTION
+============================ */
+.cta-section {
+    background-color: #ffffff;
+    padding: 50px 20px 80px; 
+    text-align: center;
+}
+
+.cta-section h2 { font-size: 24px; font-weight: bold; color: #000; margin-bottom: 5px; }
+.cta-section p { font-size: 14px; color: #666; margin-bottom: 25px; }
+
+.cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: opacity 0.3s;
+}
+
+.btn:hover { opacity: 0.9; }
+
+.btn-whatsapp {
+    background-color: var(--whatsapp-green);
+    width: 100%;
+    font-size: 18px; 
+    padding: 15px;
+}
+
+.marketplace-row { display: flex; gap: 10px; }
+.btn-shopee { background-color: var(--shopee-orange); flex: 1; }
+.btn-tiktok { background-color: var(--tiktok-black); flex: 1; }
+
+/* ===========================
+   13. FOOTER SECTION
+============================ */
+.site-footer {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 50px 20px 0;
+    text-align: center;
+    border-top: 1px solid #111;
+}
+
+.footer-logo img {
+    height: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-block {
+    margin-bottom: 35px;
+}
+
+.footer-block h4 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.footer-block p {
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--primary-red); }
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 24px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover { color: var(--primary-red); }
+
+.footer-bottom {
+    margin-top: 30px;
+    padding: 20px 0;
+    border-top: 1px solid #222;
+}
+
+.footer-bottom p {
+    font-size: 12px;
+    color: #666;
+}
+
+/* ===========================
+   14. SCROLL REVEAL ANIMATION
+============================ */
+section, footer {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+
+section.show, footer.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+section.hero-carousel { transition-delay: 0.1s; }

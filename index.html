@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazell Printing</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/Hazell Printing Logo.jpeg" alt="Hazell Creation Logo">
+            </a>
+            <button class="menu-toggle" id="menuBtn" aria-label="Open Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="mobile-nav-overlay" id="mobileMenu">
+            <div class="menu-header">
+                <span class="menu-title">Menu</span>
+                <button class="close-menu" id="closeBtn">×</button>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="#about" class="nav-item">About</a>
+                <a href="#products" class="nav-item">Products</a>
+                <a href="#contacts" class="nav-item">Contacts</a>
+            </nav>
+
+            <div class="menu-socials">
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+
+            <div class="language-selector">
+                <span>Language:</span>
+                <button class="lang-btn active">EN</button>
+                <span class="divider">|</span>
+                <button class="lang-btn">MS</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-carousel">
+        <div class="carousel-track">
+            <div class="carousel-slide">
+                <img src="assets/Slider/1.jpg" alt="Hero Banner 1">
+            </div>
+            <div class="carousel-slide">
+                <img src="assets/Slider/2.jpg" alt="Hero Banner 2">
+            </div>
+            <div class="carousel-slide">
+                <img src="assets/Slider/3.jpg" alt="Hero Banner 3">
+            </div>
+        </div>
+        <div class="carousel-indicators">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <section class="product-preview" id="products">
+        <div class="container">
+            <h2 class="section-title">
+                Baju Custom <span class="text-red">PREMIUM</span>, Mampu Milik.
+            </h2>
+            <div class="product-card">
+                <div class="card-viewer">
+                    <button class="nav-arrow left"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="main-image">
+                        <img src="assets/Premium/YourDesignHere.png" alt="Your Design Here">
+                    </div>
+                    <button class="nav-arrow right"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="color-picker">
+                    <span class="picker-label">Pilihan Warna:</span>
+                    <div class="colors">
+                        <button class="color-dot red" aria-label="Red"></button>
+                        <button class="color-dot green" aria-label="Dark Green"></button>
+                        <button class="color-dot blue" aria-label="Blue"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="category-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What can We make for you</h2>
+                <p>From custom t-shirts to durable stickers, we bring your unique designs to life with high-quality printing.</p>
+            </div>
+            
+            <div class="marquee-wrapper">
+                <div class="marquee-track scroll-left">
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Tote Bag.png" alt="Tote Bag"></div>
+                        <div class="cat-label">TOTE BAG</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Sublimation Polo T-shirt.png" alt="Sublimation"></div>
+                        <div class="cat-label">SUBLIMATION POLO T-SHIRT</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Kids Clothes.png" alt="Kids Clothes"></div>
+                        <div class="cat-label">KIDS CLOTHES</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Souvenir.png" alt="Souvenir"></div>
+                        <div class="cat-label">SOUVENIR</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Corporate Uniform.png" alt="Tote Bag"></div>
+                        <div class="cat-label">CORPORATE UNIFORM</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Malaysia Sticker.png" alt="Sublimation"></div>
+                        <div class="cat-label">MALAYSIA STICKER</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Sublimation T-shirt.png" alt="Kids Clothes"></div>
+                        <div class="cat-label">SUBLIMATION T-SHIRT</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Bomber Jacket.png" alt="Souvenir"></div>
+                        <div class="cat-label">BOMBER JACKET</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="marquee-wrapper">
+                <div class="marquee-track scroll-right">
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Bomber Jacket.png" alt="Lanyard"></div>
+                        <div class="cat-label">BOMBER JACKET</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Corporate Uniform.png" alt="Sticker"></div>
+                        <div class="cat-label">CORPORATE UNIFORM</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Kids Clothes.png" alt="Banner"></div>
+                        <div class="cat-label">KIDS CLOTHES</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Malaysia Sticker.png" alt="Corporate"></div>
+                        <div class="cat-label">MALAYSIA STICKER</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Souvenir.png" alt="Lanyard"></div>
+                        <div class="cat-label">SOUVENIR</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Sublimation T-shirt.png" alt="Sticker"></div>
+                        <div class="cat-label">SUBLIMATION T-SHIRT</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Sublimation Polo T-shirt.png" alt="Banner"></div>
+                        <div class="cat-label">SUBLIMATION POLO T-SHIRT</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="cat-image"><img src="assets/Products/Tote Bag.png" alt="Corporate"></div>
+                        <div class="cat-label">TOTE BAG</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kenapa <span class="text-red">Pilih</span> Hazell Printing?</h2>
+                <p>Kualiti Premium. Siap Pantas. Tanpa Had Minimum.</p>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Pilihan Design</h4>
+                    <div class="info-number">200+</div>
+                    <p class="small-desc">Lebih Daripada 200 Design Tersedia</p>
+                </div>
+                <div class="info-card">
+                    <h4>Tempoh Siap</h4>
+                    <div class="info-number">5 - 7 Hari</div>
+                    <p class="small-desc">Tempoh Siap (Custom Design)</p>
+                </div>
+                <div class="info-card">
+                    <h4>Minimum Order</h4>
+                    <div class="info-number">1</div>
+                    <p class="small-desc">Order 1 Helai Pun Boleh</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="counter-section" id="counterSection">
+        <div class="container">
+            <h3>KAMI SUDAH PRINT</h3>
+            <div class="counter-wrapper">
+                <span class="count-up" data-target="100000">0</span>
+                <span class="plus">+</span>
+            </div>
+            <h3>BAJU</h3>
+        </div>
+    </section>
+
+    <section class="clients-section">
+        <div class="container">
+            <h2>Trusted by more than <span class="text-red">50+</span> Clients</h2>
+            <div class="client-grid">
+                <div class="client-logo"><img src="assets/Clients Logo/KKM.jpg" alt="Client 1"></div>
+                <div class="client-logo"><img src="assets/Clients Logo/PETRONAS.svg" alt="Client 2"></div>
+                <div class="client-logo"><img src="assets/Clients Logo/UTEM.png" alt="Client 3"></div>
+                <div class="client-logo"><img src="assets/Clients Logo/UiTM_Universiti_Teknologi_MARA_logo.svg" alt="Client 4"></div>
+                <div class="client-logo"><img src="assets/Clients Logo/GIATMARA.webp" alt="Client 5"></div>
+                <div class="client-logo"><img src="assets/Clients Logo/KPM.png" alt="Client 6"></div>
+                <div class="client-logo"><img src="assets/Clients Logo/INFINEON.svg" alt="Client 7"></div>
+                <div class="client-logo"><img src="assets/Clients Logo/BANKRAKYAT.png" alt="Client 8"></div>
+                <div class="client-logo"><img src="assets/Clients Logo/TM.svg" alt="Client 9"></div>
+                <div class="client-logo wide-span">
+                    <img src="assets/Clients Logo/AEON.svg" alt="Client 10">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2>Questions</h2>
+            <p class="section-subtitle">Everything you need to know about ordering from Hazell Printing.</p>
+            <div class="faq-list">
+                <div class="faq-card">
+                    <h4>What is the minimum order?</h4>
+                    <p>We accept orders starting from just five pieces. Whether you need a small batch for your club or a larger run for an event, we work with you. Bulk orders receive better pricing.</p>
+                </div>
+                <div class="faq-card">
+                    <h4>How fast can you deliver?</h4>
+                    <p>Standard orders take five to seven business days. We also accept super urgent requests for rush orders. Call us at 06-3838145 to discuss your timeline and we'll find a solution.</p>
+                </div>
+                <div class="faq-card">
+                    <h4>Can you do custom designs?</h4>
+                    <p>Yes. We specialize in custom designs that match your exact vision. Bring your ideas, sketches, or logos and our team will bring them to life on your apparel or merchandise.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-section" id="contacts">
+        <div class="container">
+            <h4 class="red-subtitle">Reach Out</h4>
+            <h2>Get In Touch</h2>
+            <p>Have questions about your order or need a quick quote? We’re here to help and ready to listen.</p>
+            
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3986.836093836376!2d102.2734493147565!3d2.215438998384214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d1f1dd9f547079%3A0x6b87648d56214192!2sHazell%20Printing!5e0!3m2!1sen!2smy!4v1645000000000!5m2!1sen!2smy" 
+                    width="100%" 
+                    height="300" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <div class="feature-card">
+                <h3>Pengalaman Industri</h3>
+                <p>Berpengalaman luas dalam menghasilkan ribuan produk custom seperti sticker iron-on dan t-shirt. Kami menjadi pilihan utama ibu bapa, taska, sekolah, dan peniaga PKS untuk kegunaan harian, aktiviti sekolah dan tujuan penjenamaan.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>Jaminan Kualiti</h3>
+                <p>Setiap tempahan melalui kawalan kualiti ketat—dari reka bentuk hingga pembungkusan. Kami menjamin hasil cetakan yang kemas, tahan lama, dan selamat digunakan (terutamanya untuk kanak-kanak), dibuktikan melalui tempahan berulang dan maklum balas positif.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>Servis Atas Talian</h3>
+                <p>Kami pakar dalam pengurusan tempahan atas talian (Shopee & TikTok) serta WhatsApp. Sistem kami direka untuk memberikan servis yang responsif, cekap dan menepati masa, agar setiap pelanggan berasa yakin dan selesa memilih Hazell Printing.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Tempah Sekarang!</h2>
+            <p>Mula tempahan anda di:</p>
+            
+            <div class="cta-buttons">
+                <a href="https://wa.me/0134177839" target="_blank" class="btn btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> Whatsapp Sekarang!
+                </a>
+                
+                <div class="marketplace-row">
+                    <a href="#" class="btn btn-shopee">
+                        <i class="fa-solid fa-bag-shopping"></i> Shopee
+                    </a>
+                    
+                    <a href="https://www.tiktok.com/@hckidscollection" target="_blank" class="btn btn-tiktok">
+                        <i class="fa-brands fa-tiktok"></i> TikTok Shop
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-logo">
+                <img src="assets/Hazell Printing Logo.jpeg" alt="Hazell Collection Logo">
+            </div>
+            
+            <div class="footer-block">
+                <h4>About Us</h4>
+                <p>Kami menyediakan perkhidmatan mencetak baju custom berkualiti tinggi untuk pelbagai tujuan. Hubungi kami untuk merealisasikan idea anda.</p>
+            </div>
+
+            <div class="footer-block">
+                <h4>Hazell Printing SDN BHD</h4>
+                <p>No 12A-1, Jalan PJ 14, Taman Pengkalan<br>Jaya, 75460, 75450 Ayer Molek, Malacca</p>
+            </div>
+
+            <div class="footer-block">
+                <h4>Contact Us</h4>
+                <p>Call +013 417 7839</p>
+                <p>Mon - Fri (9.00am - 6.00pm)</p>
+            </div>
+
+            <div class="footer-block">
+                <h4>Resources</h4>
+                <div class="footer-links">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+
+            <div class="footer-block">
+                <p style="margin-bottom: 10px;">Follow Us!</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/hazellprinting.my/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@hckidscollection"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2025 Hazell Printing. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
